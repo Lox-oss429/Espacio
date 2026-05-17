@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos de Algebra - Innova</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #1a1a1a; color: white; overflow: hidden; }
+        nav { background: #333; padding: 10px; display: flex; gap: 10px; justify-content: center; }
+        button { padding: 8px 15px; cursor: pointer; border: none; border-radius: 5px; background: #444; color: white; font-weight: bold; }
+        button:hover { background: #666; }
+        .panic-btn { background: #d9534f; }
+        .panic-btn:hover { background: #c9302c; }
+        iframe { width: 100%; height: calc(100vh - 50px); border: none; }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <button onclick="loadGame('https://www.retrogames.cc/embed/40238-super-mario-bros-3.html')">M-3</button>
+    <button onclick="loadGame('https://www.retrogames.cc/embed/18412-pokemon-fire-red-version-v1-1.html')">PK-FR</button>
+    <button class="panic-btn" onclick="panic()">¡PROFE!</button>
+</nav>
+
+<iframe id="game-frame" src=""></iframe>
+
+<script>
+    function loadGame(url) {
+        document.getElementById('game-frame').src = url;
+    }
+
+    // Botón de emergencia: Te manda al Classroom al instante si se acerca alguien
+    function panic() {
+        window.location.href = "https://classroom.google.com";
+    }
+
+    // Si cambias de pestaña, el título se vuelve súper aburrido
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            document.title = "Google Docs";
+        } else {
+            document.title = "Recursos de Algebra - Innova";
+        }
+    });
+</script>
+
+</body>
+</html>
